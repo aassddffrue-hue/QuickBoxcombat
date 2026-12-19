@@ -1,0 +1,18 @@
+hit-validation:
+  enabled: true
+  max-distance: 4.5
+  require-same-world: true
+  require-alive: true
+
+combo:
+  enabled: true
+  actionbar: true
+  reset-on-damage-taken: false
+
+duplicate-protection:
+  enabled: true
+
+debug:
+  enabled: false
+  log-to-console: true
+  log-to-admin: false
