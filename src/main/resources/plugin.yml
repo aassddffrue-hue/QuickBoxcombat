@@ -1,0 +1,17 @@
+name: QuickBoxCombat
+version: 1.0.0
+main: com.quickbox.combat.QuickBoxCombat
+api-version: '1.21'
+author: QuickBox
+description: Advanced Hit Registration for QuickBox PvP
+
+commands:
+  qbcombat:
+    description: QuickBoxCombat admin command
+    usage: /qbcombat <stats|reload>
+    permission: quickbox.combat.admin
+
+permissions:
+  quickbox.combat.admin:
+    description: Allows QuickBoxCombat admin commands
+    default: op
