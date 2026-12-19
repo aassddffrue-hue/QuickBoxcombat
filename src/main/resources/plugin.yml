@@ -1,3 +1,4 @@
+
 name: QuickBoxCombat
 version: 1.0.0
 main: com.quickbox.combat.QuickBoxCombat
@@ -8,8 +9,9 @@ description: Advanced Hit Registration for QuickBox PvP
 commands:
   qbcombat:
     description: QuickBoxCombat admin command
-    usage: /qbcombat <stats|reload>
+    usage: "/qbcombat <stats|reload>"
     permission: quickbox.combat.admin
+    permission-message: "You don't have permission to use this command."
 
 permissions:
   quickbox.combat.admin:
