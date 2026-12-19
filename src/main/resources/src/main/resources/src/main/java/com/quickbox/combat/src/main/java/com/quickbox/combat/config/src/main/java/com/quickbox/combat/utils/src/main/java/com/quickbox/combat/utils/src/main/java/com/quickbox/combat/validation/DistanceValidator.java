@@ -1,3 +1,4 @@
+
 package com.quickbox.combat.validation;
 
 import com.quickbox.combat.config.ConfigManager;
@@ -12,13 +13,31 @@ public final class DistanceValidator {
     }
 
     public boolean isValid(Player attacker, Player target) {
+
+        if (attacker == null || target == null) {
+            return false;
+        }
+
+        if (!attacker.isOnline() || !target.isOnline()) {
+            return false;
+        }
+
         if (!config.isHitValidationEnabled()) {
             return true;
         }
-        if (attacker.getWorld() != target.getWorld()) {
-            return true;
+
+        if (!attacker.getWorld().equals(target.getWorld())) {
+            return false;
         }
+
         double max = config.getMaxDistance();
-        return attacker.getLocation().distanceSquared(target.getLocation()) <= (max * max);
+
+        if (!Double.isFinite(max) || max < 0) {
+            return false;
+        }
+
+        return attacker.getLocation().distanceSquared(
+                target.getLocation()
+        ) <= max * max;
     }
 }
