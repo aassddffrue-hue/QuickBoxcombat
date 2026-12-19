@@ -1,3 +1,4 @@
+
 package com.quickbox.combat.registry;
 
 import org.bukkit.event.Event;
@@ -15,14 +16,18 @@ public final class DuplicateProtection {
     private final AtomicLong blocked = new AtomicLong();
 
     public boolean isDuplicate(Event event) {
+
         if (event == null) {
             return false;
         }
+
         synchronized (processedEvents) {
+
             if (processedEvents.containsKey(event)) {
                 blocked.incrementAndGet();
                 return true;
             }
+
             processedEvents.put(event, Boolean.TRUE);
             return false;
         }
@@ -36,6 +41,7 @@ public final class DuplicateProtection {
         synchronized (processedEvents) {
             processedEvents.clear();
         }
+
         blocked.set(0);
     }
 }
